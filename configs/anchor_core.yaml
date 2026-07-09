@@ -1,0 +1,18 @@
+# full_setup.yaml remains the source of truth for LiftedRT/SweepRT/AS/AC experiments.
+defaults:
+  timeout_sec: 900
+  memory_cap_fraction: 0.8
+  chunk_size: 2000000
+  synthetic_seeds: [0, 1, 2, 3, 4]
+  real_repeats: [0, 1, 2]
+algorithms:
+  include_liftedrt: true
+  include_sweeprt: true
+anchor:
+  variants: [AS, AC]
+  implementations:
+    AS: ANCHOR-Streaming
+    AC: ANCHOR-Compiled
+diagnostics:
+  emit_anchor_variant: true
+  emit_anchor_terminal_atoms: true

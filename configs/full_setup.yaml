@@ -1,0 +1,20 @@
+defaults:
+  timeout_sec: 900
+  memory_cap_fraction: 0.8
+  chunk_size: 2000000
+  synthetic_seeds: [0, 1, 2, 3, 4]
+  real_repeats: [0, 1, 2]
+  measurement_modes: [time, memory]
+synthetic:
+  groups: [G1, G2, G3, G4, G5]
+  dtype: float32
+  g2_t_values: [1000, 10000, 100000, 1000000, 10000000]
+real:
+  datasets: [CMAB, GeoLife, COCO]
+  coco_subsets: [coco_hash_shard_0, coco_hash_shard_1, coco_hash_shard_2]
+algorithms:
+  include_liftedrt: true
+  include_sweeprt: true
+anchor:
+  variants: [AS, AC]
+  implementation_profile: unified-simple-correctness-first

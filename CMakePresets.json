@@ -1,0 +1,53 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "fast-release",
+      "displayName": "Fast Release (ANCHOR d=1,2,3)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build-fast",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ANCHOR_EXPERIMENTS_DIMS": "1;2;3",
+        "ANCHOR_EXPERIMENTS_TEST_MAX_DIM": "3"
+      }
+    },
+    {
+      "name": "full-release",
+      "displayName": "Full Release (ANCHOR d=1..5)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build-full",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ANCHOR_EXPERIMENTS_DIMS": "1;2;3;4;5",
+        "ANCHOR_EXPERIMENTS_TEST_MAX_DIM": "5"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "fast-release",
+      "configurePreset": "fast-release"
+    },
+    {
+      "name": "full-release",
+      "configurePreset": "full-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "fast-release",
+      "configurePreset": "fast-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "full-release",
+      "configurePreset": "full-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

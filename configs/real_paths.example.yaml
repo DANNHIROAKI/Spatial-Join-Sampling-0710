@@ -1,0 +1,20 @@
+# Example raw-data locations for real workload builders.
+# The scripts accept these roots/paths; edit for your local installation.
+cmab:
+  # Root with level_<k>/province=<province>/ parquet partitions, a level_<k>/
+  # directory, or a single parquet file containing the requested columns.
+  input: /path/to/cmab-spatial-join/parquet_root
+  province: guangdong
+  levels: [1, 2, 3, 4]
+geolife:
+  # Root containing manifest.json and dims=<3|4>/level=<1|2|3>/ parquet partitions.
+  input: /path/to/geolife-spatial-join/preprocessed_root
+  dims: [3, 4]
+  levels: [1, 2, 3]
+  max_per_side: 500000
+coco:
+  # Root of coco-spatial-1b containing data/images.parquet and data/rects/.
+  source_root: /path/to/coco-spatial-1b
+  num_images: 100
+  shards: [0, 1, 2]
+  dataset_prefix: COCO_1M

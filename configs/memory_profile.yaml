@@ -1,0 +1,3 @@
+rss_sample_period_ms: 100
+memory_cap_fraction: 0.8
+measurement_mode: memory
